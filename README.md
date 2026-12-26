@@ -17,14 +17,14 @@ lakehouse/                    # Medallion Parquet layers (ignored in Git)
     dim_zone                  # Deduplicated zone lookup (265 rows)
     fact_trips_daily_borough  # Daily borough KPIs, ranks & DoD deltas (475 rows)
 warehouse/
-  bharat_pulse.duckdb         # Analytical SQL warehouse (Gold tables only)
+  tlc_med.duckdb         # Analytical SQL warehouse (Gold tables only)
 config/                       # Dynamic pathlib settings & Spark/warehouse constants
 src/                          # spark_session.py, bronze.py, silver.py, gold.py, warehouse_load.py
 notebooks/                    # 01_bronze_and_plans, 02_silver_and_joins, 03_gold_and_warehouse, warehouse_check_up
 tests/                        # pytest verification suite
 ```
 
-> **Warehouse Boundary:** `warehouse/bharat_pulse.duckdb` intentionally stores only curated **Gold** tables (`dim_zone`, `fact_trips_daily_borough`). **Bronze** and **Silver** remain on disk as Parquet files for lineage, reprocessing, and partition pruning.
+> **Warehouse Boundary:** `warehouse/tlc_med.duckdb` intentionally stores only curated **Gold** tables (`dim_zone`, `fact_trips_daily_borough`). **Bronze** and **Silver** remain on disk as Parquet files for lineage, reprocessing, and partition pruning.
 
 ## Key Engineering Highlights
 
@@ -37,11 +37,11 @@ tests/                        # pytest verification suite
 ## Environment & Setup (WSL2 Ubuntu)
 
 - **OS:** Ubuntu 24.04.4 LTS (WSL2)
-- **Runtime:** Java 21, Python 3.11 (Miniconda env `bharat-pulse-spark`), PySpark, DuckDB, `pytest`
+- **Runtime:** Java 21, Python 3.11 (Miniconda env `tlc-med-spark`), PySpark, DuckDB, `pytest`
 
 ```bash
-conda activate bharat-pulse-spark
-cd ~/projects/bharat-pulse
+conda activate tlc-med-spark
+cd ~/projects/tlc-med
 pytest -v
 ```
 

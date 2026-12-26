@@ -4,7 +4,7 @@ from config import settings
 
 def load_gold_to_duckdb(db_path: str | None = None) -> None:
     """Register Gold Parquet views/tables inside a local DuckDB warehouse."""
-    target_db = db_path or str(settings.WAREHOUSE_DIR / "bharat_pulse.duckdb")
+    target_db = db_path or str(settings.WAREHOUSE_DIR / "tlc_med.duckdb")
     settings.WAREHOUSE_DIR.mkdir(parents=True, exist_ok=True)
 
     dim_zone_path = str(settings.GOLD_DIR / "dim_zone" / "*.parquet")

@@ -14,7 +14,7 @@ GOLD_DIR = LAKEHOUSE_DIR / "gold"
 WAREHOUSE_DIR = BASE_DIR / "warehouse"
 
 # Spark defaults (tuned for local WSL2 dev + AQE visibility)
-SPARK_APP_NAME = "BharatPulseLakehouse"
+SPARK_APP_NAME = "TlcMedLakehouse"
 SPARK_MASTER = "local[*]"
 SPARK_SHUFFLE_PARTITIONS = "8"
 
